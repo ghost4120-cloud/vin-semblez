@@ -14,10 +14,10 @@
   ];
   // ▲
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ig = '<svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+  const ig = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg>';
+  const arrow = '<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
   document.getElementById('links').innerHTML = ACCOUNTS.map(([id, name]) => {
-    const first = (name.match(/[A-Za-z가-힣]/) || [id[0]])[0].toUpperCase();
-    return `<li><a href="https://www.instagram.com/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer"><span class="ini" aria-hidden="true">${esc(first)}</span><span class="txt"><span class="name">${esc(name)}</span><span class="id">@${esc(id)}</span></span>${ig}</a></li>`;
+    return `<li><a href="https://www.instagram.com/${encodeURIComponent(id)}/" target="_blank" rel="noopener noreferrer"><span class="ini" aria-hidden="true">${ig}</span><span class="txt"><span class="name">${esc(name)}</span><span class="id">@${esc(id)}</span></span>${arrow}</a></li>`;
   }).join('');
   const sl = document.getElementById('slides'), dots = document.getElementById('dots');
   const pics = [...sl.querySelectorAll('img')];
