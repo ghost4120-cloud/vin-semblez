@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@vin.semblez 링크</title>
-<meta name="claude:search" content="인스타그램 계정 @vin.semblez의 링크인바이오 페이지. 링크트리처럼 한 장짜리 모바일 페이지에 팔로우 중인 인스타 계정 10곳으로 가는 버튼이 모여 있습니다. 와인 잔과 깊은 와인색 배경, 연분홍 버튼으로 꾸몄습니다.">
-<meta name="description" content="@vin.semblez가 팔로우하는 계정 모음">
+<meta name="claude:search" content="인스타그램 계정 @vin.semblez의 링크인바이오 페이지. 링크트리처럼 한 장짜리 모바일 페이지에 애주가 모임 엠블럼 아래 술친구 인스타 계정 10곳으로 가는 버튼이 모여 있습니다. 상단에는 옆으로 넘기는 모임 사진 슬라이드가 있고, 깊은 와인색 배경과 연분홍 버튼으로 꾸몄습니다.">
+<meta name="description" content="잔이 모이면 사람이 모인다. 애주가들의 아지트 @vin.semblez">
 <meta property="og:title" content="@vin.semblez">
-<meta property="og:description" content="@vin.semblez가 팔로우하는 계정 모음">
+<meta property="og:description" content="잔이 모이면 사람이 모인다. 애주가들의 아지트 @vin.semblez">
 <meta name="theme-color" content="#3A0B19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,14 +17,21 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--blush);font:16px/1.55 "Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-header{position:relative;background:radial-gradient(120% 90% at 50% 0%,#6e1a33 0%,var(--wine) 55%,var(--deep) 100%);padding:34px 18px 26px;text-align:center;overflow:hidden}
-.glass{width:min(170px,42vw);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,.4))}
-.wave{animation:slosh 5s ease-in-out infinite;transform-origin:60px 60px}
-@keyframes slosh{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-6px) rotate(-2deg)}}
-.avatar{width:96px;height:96px;margin:-52px auto 0;position:relative;border-radius:50%;border:3px solid var(--blush);background:var(--wine2);display:grid;place-items:center;font:700 30px/1 "Gowun Batang",serif;color:var(--gold);box-shadow:0 8px 24px rgba(0,0,0,.45);overflow:hidden}
-.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header{position:relative;max-width:560px;margin:0 auto;height:clamp(320px,58vh,480px);background:var(--wine);overflow:hidden}
+.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.slides::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;display:block}
+header::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,transparent,rgba(34,6,15,.75) 70%,var(--deep));pointer-events:none}
+.dots{position:absolute;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:4px;z-index:2}
+.dots button{width:28px;height:28px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(246,220,224,.45);transition:all .2s}
+.dots button[aria-current=true]::before{width:20px;border-radius:4px;background:var(--blush)}
+.dots button:focus-visible{outline:2px solid var(--gold);border-radius:50%}
+.emblem{width:132px;height:132px;margin:-74px auto 0;position:relative;z-index:3;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
+.emblem svg{width:100%;height:100%;display:block}
+.crew{margin:26px 0 12px;text-align:center;font:700 17px/1.3 "Gowun Batang",serif;color:var(--gold);letter-spacing:.02em}
 h1{font:700 clamp(30px,8vw,40px)/1.1 "Gowun Batang",serif;margin:14px 0 4px;color:#fff3f4}
-.sub{margin:0;color:var(--rose);font-weight:500;font-size:15px}
+.sub{margin:6px 0 0;color:var(--rose);font-weight:500;font-size:15px;line-height:1.6}
 main{max-width:480px;margin:0 auto;padding:22px 18px 40px}
 .links{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:n}
 .links a{display:flex;align-items:center;gap:14px;min-height:62px;padding:10px 16px;border-radius:16px;background:var(--blush);color:var(--ink);text-decoration:none;transition:transform .15s ease,background .15s ease}
@@ -37,29 +44,59 @@ main{max-width:480px;margin:0 auto;padding:22px 18px 40px}
 .links .ig{flex:none;width:22px;height:22px;color:var(--wine)}
 footer{margin-top:30px;text-align:center;font-size:13px;color:#b07c88}
 footer a{color:var(--rose)}
-@media(prefers-reduced-motion:reduce){.wave{animation:none}.links a{transition:none}}
+@media(prefers-reduced-motion:reduce){.slides{scroll-behavior:auto}.dots button::before{transition:none}.links a{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <svg class="glass" viewBox="0 0 120 150" aria-hidden="true">
-    <defs><clipPath id="bowl"><path d="M22 10h76c0 34-10 62-38 66C32 72 22 44 22 10z"/></clipPath></defs>
-    <g clip-path="url(#bowl)">
-      <g class="wave"><path d="M-10 40c15-7 30 7 45 0s30-7 45 0 30 7 50 0V90H-10z" fill="#9b1f3f"/><path d="M-10 46c15-6 30 6 45 0s30-6 45 0 30 6 50 0V90H-10z" fill="#7a1530"/></g>
-    </g>
-    <path d="M22 10h76c0 34-10 62-38 66C32 72 22 44 22 10z" fill="rgba(255,240,244,.08)" stroke="#F6DCE0" stroke-width="2.5"/>
-    <path d="M60 76v52" stroke="#F6DCE0" stroke-width="3"/>
-    <path d="M36 134c8-5 40-5 48 0" stroke="#F6DCE0" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M32 18c1 14 4 26 10 34" stroke="rgba(255,255,255,.5)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-  </svg>
+  <div class="slides" id="slides" tabindex="0" aria-label="모임 사진, 옆으로 넘겨 보기">
+    <img src="img/1.jpg" alt="모임 사진 1" style="object-position:center 55%">
+    <img src="img/2.jpg" alt="모임 사진 2" style="object-position:center 85%">
+    <img src="img/3.jpg" alt="모임 사진 3" style="object-position:center 40%">
+    <img src="img/4.jpg" alt="모임 사진 4" style="object-position:center 45%">
+    <img src="img/5.jpg" alt="모임 사진 5" style="object-position:center 72%">
+    <img src="img/6.jpg" alt="모임 사진 6" style="object-position:center 50%">
+    <img src="img/7.jpg" alt="모임 사진 7" style="object-position:center 40%">
+  </div>
+  <div class="dots" id="dots"></div>
 </header>
 <main>
-  <div class="avatar" aria-label="프로필 사진 자리">VS<img src="avatar.jpg" alt="" onerror="this.remove()"></div>
+  <div class="emblem" role="img" aria-label="애주가들의 모임 엠블럼">
+    <svg viewBox="0 0 200 200">
+      <defs><path id="top" d="M26 100a74 74 0 0 1 148 0"/><path id="bot" d="M14 100a86 86 0 0 0 172 0"/></defs>
+      <circle cx="100" cy="100" r="96" fill="#2a0912"/>
+      <circle cx="100" cy="100" r="92" fill="none" stroke="#E9C46A" stroke-width="3"/>
+      <circle cx="100" cy="100" r="58" fill="#4d1124" stroke="#E9C46A" stroke-width="1.5"/>
+      <text font-family="Gowun Batang,serif" font-size="16" font-weight="700" fill="#E9C46A" letter-spacing="3" text-anchor="middle"><textPath href="#top" startOffset="50%">VIN · SEMBLEZ</textPath></text>
+      <text font-family="Noto Sans KR,sans-serif" font-size="13" font-weight="700" fill="#F6DCE0" letter-spacing="3" text-anchor="middle"><textPath href="#bot" startOffset="50%">애주가들의 모임</textPath></text>
+      <g transform="translate(100 104)">
+        <g transform="translate(6 2) rotate(-16)">
+          <path d="M-34.3 -7L-33.4 4.5H-7.1L-6.2 -7Z" fill="#B8602E"/>
+          <path d="M-34.3 -7Q-20.2 -4.6 -6.2 -7" fill="none" stroke="#E08A4F" stroke-width="1.6"/>
+          <rect x="-30" y="-17.5" width="11" height="11" rx="2.2" transform="rotate(-14 -24.5 -12)" fill="rgba(246,220,224,.38)" stroke="#F6DCE0" stroke-width="1.6"/>
+          <rect x="-19.5" y="-14" width="10" height="10" rx="2.2" transform="rotate(20 -14.5 -9)" fill="rgba(246,220,224,.38)" stroke="#F6DCE0" stroke-width="1.6"/>
+          <path d="M-33.4 4.5H-7.1L-7.6 10.5H-32.9Z" fill="rgba(246,220,224,.28)"/>
+          <path d="M-35 -22L-33 9Q-32.8 12 -30 12H-10.5Q-7.7 12 -7.5 9L-5.5 -22" fill="rgba(246,220,224,.06)" stroke="#F6DCE0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M-35.5 -22h30.5" stroke="#F6DCE0" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M-31.5 -17l1.2 18" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/>
+        </g>
+        <g transform="translate(-7 0) rotate(16)">
+          <rect x="6" y="-30" width="22" height="40" rx="3" fill="#E9A33D" stroke="#F6DCE0" stroke-width="2.5"/>
+          <path d="M28 -22h5a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-5" fill="none" stroke="#F6DCE0" stroke-width="2.5"/>
+          <path d="M4 -30c0-6 6-8 9-5 2-4 9-4 11 0 4-2 8 2 6 5z" fill="#F6DCE0"/>
+          <circle cx="13" cy="-12" r="1.6" fill="#F6DCE0" opacity=".7"/><circle cx="20" cy="-2" r="1.3" fill="#F6DCE0" opacity=".7"/>
+        </g>
+        <g stroke="#E9C46A" stroke-width="2.2" stroke-linecap="round"><path d="M0 -46v-9M-9 -43l-4-7M9 -43l4-7"/></g>
+      </g>
+      <circle cx="20" cy="100" r="3" fill="#E9C46A"/><circle cx="180" cy="100" r="3" fill="#E9C46A"/>
+    </svg>
+  </div>
   <div style="text-align:center">
     <h1>@vin.semblez</h1>
-    <p class="sub">팔로우하는 계정 10곳</p>
+    <p class="sub">잔이 모이면 사람이 모인다.<br>오늘도 한 잔 하러 온 애주가들의 아지트</p>
   </div>
-  <ul class="links" id="links" style="margin-top:22px"></ul>
+  <p class="crew">Members of Vin.Semblez</p>
+  <ul class="links" id="links"></ul>
   <footer><a href="https://www.instagram.com/vin.semblez/" target="_blank" rel="noopener">@vin.semblez 인스타그램</a></footer>
 </main>
 <script>
@@ -84,6 +121,21 @@ footer a{color:var(--rose)}
     const first = (name.match(/[A-Za-z가-힣]/) || [id[0]])[0].toUpperCase();
     return `<li><a href="https://www.instagram.com/${encodeURIComponent(id)}/" target="_blank" rel="noopener"><span class="ini" aria-hidden="true">${esc(first)}</span><span class="txt"><span class="name">${esc(name)}</span><span class="id">@${esc(id)}</span></span>${ig}</a></li>`;
   }).join('');
+  const sl = document.getElementById('slides'), dots = document.getElementById('dots');
+  const pics = [...sl.querySelectorAll('img')];
+  dots.innerHTML = pics.map((_, i) => `<button type="button" aria-label="${i+1}번째 사진"></button>`).join('');
+  const btns = [...dots.children];
+  let cur = 0;
+  const mark = () => btns.forEach((b, i) => b.setAttribute('aria-current', i === cur));
+  const go = i => { cur = (i + pics.length) % pics.length; sl.scrollTo({left: cur * sl.clientWidth, behavior: reduce ? 'auto' : 'smooth'}); mark(); };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  btns.forEach((b, i) => b.addEventListener('click', () => { go(i); restart(); }));
+  sl.addEventListener('scroll', () => { const i = Math.round(sl.scrollLeft / sl.clientWidth); if (i !== cur) { cur = i; mark(); } }, {passive: true});
+  sl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { go(cur + 1); restart(); } if (e.key === 'ArrowLeft') { go(cur - 1); restart(); } });
+  let timer;
+  const restart = () => { clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 4500); };
+  sl.addEventListener('pointerdown', restart);
+  mark(); restart();
 }
 </script>
 </body>
