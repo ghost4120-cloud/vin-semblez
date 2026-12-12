@@ -4,4 +4,6 @@
 
 주소: https://ghost4120-cloud.github.io/vin-semblez/
 
-계정을 바꾸려면 `index.html` 안의 `ACCOUNTS` 목록만 고치면 돼요.
+계정을 바꾸려면 `app.js` 안의 `ACCOUNTS` 목록만 고치면 돼요.
+
+보안: `index.html`의 Content-Security-Policy가 이 저장소의 파일과 Google Fonts만 불러오도록 막아 둬요. 다른 사이트의 스크립트나 이미지를 추가하려면 그 정책도 함께 고쳐야 해요.
